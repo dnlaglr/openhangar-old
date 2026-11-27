@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package hangar.v1;
+
+service SystemService {
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string version = 1;
+}
