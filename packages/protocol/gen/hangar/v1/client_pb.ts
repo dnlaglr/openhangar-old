@@ -2,15 +2,17 @@
 // @generated from file hangar/v1/client.proto (package hangar.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file hangar/v1/client.proto.
  */
 export const file_hangar_v1_client: GenFile = /*@__PURE__*/
-  fileDesc("ChZoYW5nYXIvdjEvY2xpZW50LnByb3RvEgloYW5nYXIudjEiDwoNSGVhbHRoUmVxdWVzdCIhCg5IZWFsdGhSZXNwb25zZRIPCgd2ZXJzaW9uGAEgASgJMk4KDVN5c3RlbVNlcnZpY2USPQoGSGVhbHRoEhguaGFuZ2FyLnYxLkhlYWx0aFJlcXVlc3QaGS5oYW5nYXIudjEuSGVhbHRoUmVzcG9uc2VCnwEKDWNvbS5oYW5nYXIudjFCC0NsaWVudFByb3RvUAFaPGdpdGh1Yi5jb20vZG5sYWdsci9vcGVuaGFuZ2FyL2JhY2tlbmQvZ2VuL2hhbmdhci92MTtoYW5nYXJ2MaICA0hYWKoCCUhhbmdhci5WMcoCCUhhbmdhclxWMeICFUhhbmdhclxWMVxHUEJNZXRhZGF0YeoCCkhhbmdhcjo6VjFiBnByb3RvMw");
+  fileDesc("ChZoYW5nYXIvdjEvY2xpZW50LnByb3RvEgloYW5nYXIudjEiDwoNSGVhbHRoUmVxdWVzdCIhCg5IZWFsdGhSZXNwb25zZRIPCgd2ZXJzaW9uGAEgASgJIpUBCgdQcm9qZWN0EgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEwoLc291cmNlX3BhdGgYAyABKAkSEgoKcmVtb3RlX3VybBgEIAEoCRIWCg5kZWZhdWx0X2JyYW5jaBgFIAEoCRIvCgtjcmVhdGVfdGltZRgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiIQoRQWRkUHJvamVjdFJlcXVlc3QSDAoEcGF0aBgBIAEoCSI5ChJBZGRQcm9qZWN0UmVzcG9uc2USIwoHcHJvamVjdBgBIAEoCzISLmhhbmdhci52MS5Qcm9qZWN0IhUKE0xpc3RQcm9qZWN0c1JlcXVlc3QiPAoUTGlzdFByb2plY3RzUmVzcG9uc2USJAoIcHJvamVjdHMYASADKAsyEi5oYW5nYXIudjEuUHJvamVjdCIiChRSZW1vdmVQcm9qZWN0UmVxdWVzdBIKCgJpZBgBIAEoCSIXChVSZW1vdmVQcm9qZWN0UmVzcG9uc2UiwgEKCVdvcmtzcGFjZRIKCgJpZBgBIAEoCRISCgpwcm9qZWN0X2lkGAIgASgJEgwKBG5hbWUYAyABKAkSDAoEc2x1ZxgEIAEoCRIOCgZicmFuY2gYBSABKAkSDAoEcGF0aBgGIAEoCRIqCgZzdGF0dXMYByABKA4yGi5oYW5nYXIudjEuV29ya3NwYWNlU3RhdHVzEi8KC2NyZWF0ZV90aW1lGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI6ChZDcmVhdGVXb3Jrc3BhY2VSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSDAoEbmFtZRgCIAEoCSJCChdDcmVhdGVXb3Jrc3BhY2VSZXNwb25zZRInCgl3b3Jrc3BhY2UYASABKAsyFC5oYW5nYXIudjEuV29ya3NwYWNlIisKFUxpc3RXb3Jrc3BhY2VzUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJIkIKFkxpc3RXb3Jrc3BhY2VzUmVzcG9uc2USKAoKd29ya3NwYWNlcxgBIAMoCzIULmhhbmdhci52MS5Xb3Jrc3BhY2UiJQoXQXJjaGl2ZVdvcmtzcGFjZVJlcXVlc3QSCgoCaWQYASABKAkiGgoYQXJjaGl2ZVdvcmtzcGFjZVJlc3BvbnNlKm8KD1dvcmtzcGFjZVN0YXR1cxIgChxXT1JLU1BBQ0VfU1RBVFVTX1VOU1BFQ0lGSUVEEAASGwoXV09SS1NQQUNFX1NUQVRVU19BQ1RJVkUQARIdChlXT1JLU1BBQ0VfU1RBVFVTX0FSQ0hJVkVEEAIyTgoNU3lzdGVtU2VydmljZRI9CgZIZWFsdGgSGC5oYW5nYXIudjEuSGVhbHRoUmVxdWVzdBoZLmhhbmdhci52MS5IZWFsdGhSZXNwb25zZTKAAgoOUHJvamVjdFNlcnZpY2USSQoKQWRkUHJvamVjdBIcLmhhbmdhci52MS5BZGRQcm9qZWN0UmVxdWVzdBodLmhhbmdhci52MS5BZGRQcm9qZWN0UmVzcG9uc2USTwoMTGlzdFByb2plY3RzEh4uaGFuZ2FyLnYxLkxpc3RQcm9qZWN0c1JlcXVlc3QaHy5oYW5nYXIudjEuTGlzdFByb2plY3RzUmVzcG9uc2USUgoNUmVtb3ZlUHJvamVjdBIfLmhhbmdhci52MS5SZW1vdmVQcm9qZWN0UmVxdWVzdBogLmhhbmdhci52MS5SZW1vdmVQcm9qZWN0UmVzcG9uc2UyoAIKEFdvcmtzcGFjZVNlcnZpY2USWAoPQ3JlYXRlV29ya3NwYWNlEiEuaGFuZ2FyLnYxLkNyZWF0ZVdvcmtzcGFjZVJlcXVlc3QaIi5oYW5nYXIudjEuQ3JlYXRlV29ya3NwYWNlUmVzcG9uc2USVQoOTGlzdFdvcmtzcGFjZXMSIC5oYW5nYXIudjEuTGlzdFdvcmtzcGFjZXNSZXF1ZXN0GiEuaGFuZ2FyLnYxLkxpc3RXb3Jrc3BhY2VzUmVzcG9uc2USWwoQQXJjaGl2ZVdvcmtzcGFjZRIiLmhhbmdhci52MS5BcmNoaXZlV29ya3NwYWNlUmVxdWVzdBojLmhhbmdhci52MS5BcmNoaXZlV29ya3NwYWNlUmVzcG9uc2VCnwEKDWNvbS5oYW5nYXIudjFCC0NsaWVudFByb3RvUAFaPGdpdGh1Yi5jb20vZG5sYWdsci9vcGVuaGFuZ2FyL2JhY2tlbmQvZ2VuL2hhbmdhci92MTtoYW5nYXJ2MaICA0hYWKoCCUhhbmdhci5WMcoCCUhhbmdhclxWMeICFUhhbmdhclxWMVxHUEJNZXRhZGF0YeoCCkhhbmdhcjo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message hangar.v1.HealthRequest
@@ -43,6 +45,323 @@ export const HealthResponseSchema: GenMessage<HealthResponse> = /*@__PURE__*/
   messageDesc(file_hangar_v1_client, 1);
 
 /**
+ * @generated from message hangar.v1.Project
+ */
+export type Project = Message<"hangar.v1.Project"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string source_path = 3;
+   */
+  sourcePath: string;
+
+  /**
+   * @generated from field: string remote_url = 4;
+   */
+  remoteUrl: string;
+
+  /**
+   * @generated from field: string default_branch = 5;
+   */
+  defaultBranch: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp create_time = 6;
+   */
+  createTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message hangar.v1.Project.
+ * Use `create(ProjectSchema)` to create a new message.
+ */
+export const ProjectSchema: GenMessage<Project> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 2);
+
+/**
+ * @generated from message hangar.v1.AddProjectRequest
+ */
+export type AddProjectRequest = Message<"hangar.v1.AddProjectRequest"> & {
+  /**
+   * @generated from field: string path = 1;
+   */
+  path: string;
+};
+
+/**
+ * Describes the message hangar.v1.AddProjectRequest.
+ * Use `create(AddProjectRequestSchema)` to create a new message.
+ */
+export const AddProjectRequestSchema: GenMessage<AddProjectRequest> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 3);
+
+/**
+ * @generated from message hangar.v1.AddProjectResponse
+ */
+export type AddProjectResponse = Message<"hangar.v1.AddProjectResponse"> & {
+  /**
+   * @generated from field: hangar.v1.Project project = 1;
+   */
+  project?: Project | undefined;
+};
+
+/**
+ * Describes the message hangar.v1.AddProjectResponse.
+ * Use `create(AddProjectResponseSchema)` to create a new message.
+ */
+export const AddProjectResponseSchema: GenMessage<AddProjectResponse> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 4);
+
+/**
+ * @generated from message hangar.v1.ListProjectsRequest
+ */
+export type ListProjectsRequest = Message<"hangar.v1.ListProjectsRequest"> & {
+};
+
+/**
+ * Describes the message hangar.v1.ListProjectsRequest.
+ * Use `create(ListProjectsRequestSchema)` to create a new message.
+ */
+export const ListProjectsRequestSchema: GenMessage<ListProjectsRequest> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 5);
+
+/**
+ * @generated from message hangar.v1.ListProjectsResponse
+ */
+export type ListProjectsResponse = Message<"hangar.v1.ListProjectsResponse"> & {
+  /**
+   * @generated from field: repeated hangar.v1.Project projects = 1;
+   */
+  projects: Project[];
+};
+
+/**
+ * Describes the message hangar.v1.ListProjectsResponse.
+ * Use `create(ListProjectsResponseSchema)` to create a new message.
+ */
+export const ListProjectsResponseSchema: GenMessage<ListProjectsResponse> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 6);
+
+/**
+ * @generated from message hangar.v1.RemoveProjectRequest
+ */
+export type RemoveProjectRequest = Message<"hangar.v1.RemoveProjectRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message hangar.v1.RemoveProjectRequest.
+ * Use `create(RemoveProjectRequestSchema)` to create a new message.
+ */
+export const RemoveProjectRequestSchema: GenMessage<RemoveProjectRequest> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 7);
+
+/**
+ * @generated from message hangar.v1.RemoveProjectResponse
+ */
+export type RemoveProjectResponse = Message<"hangar.v1.RemoveProjectResponse"> & {
+};
+
+/**
+ * Describes the message hangar.v1.RemoveProjectResponse.
+ * Use `create(RemoveProjectResponseSchema)` to create a new message.
+ */
+export const RemoveProjectResponseSchema: GenMessage<RemoveProjectResponse> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 8);
+
+/**
+ * @generated from message hangar.v1.Workspace
+ */
+export type Workspace = Message<"hangar.v1.Workspace"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string project_id = 2;
+   */
+  projectId: string;
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string slug = 4;
+   */
+  slug: string;
+
+  /**
+   * @generated from field: string branch = 5;
+   */
+  branch: string;
+
+  /**
+   * @generated from field: string path = 6;
+   */
+  path: string;
+
+  /**
+   * @generated from field: hangar.v1.WorkspaceStatus status = 7;
+   */
+  status: WorkspaceStatus;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp create_time = 8;
+   */
+  createTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message hangar.v1.Workspace.
+ * Use `create(WorkspaceSchema)` to create a new message.
+ */
+export const WorkspaceSchema: GenMessage<Workspace> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 9);
+
+/**
+ * @generated from message hangar.v1.CreateWorkspaceRequest
+ */
+export type CreateWorkspaceRequest = Message<"hangar.v1.CreateWorkspaceRequest"> & {
+  /**
+   * @generated from field: string project_id = 1;
+   */
+  projectId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message hangar.v1.CreateWorkspaceRequest.
+ * Use `create(CreateWorkspaceRequestSchema)` to create a new message.
+ */
+export const CreateWorkspaceRequestSchema: GenMessage<CreateWorkspaceRequest> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 10);
+
+/**
+ * @generated from message hangar.v1.CreateWorkspaceResponse
+ */
+export type CreateWorkspaceResponse = Message<"hangar.v1.CreateWorkspaceResponse"> & {
+  /**
+   * @generated from field: hangar.v1.Workspace workspace = 1;
+   */
+  workspace?: Workspace | undefined;
+};
+
+/**
+ * Describes the message hangar.v1.CreateWorkspaceResponse.
+ * Use `create(CreateWorkspaceResponseSchema)` to create a new message.
+ */
+export const CreateWorkspaceResponseSchema: GenMessage<CreateWorkspaceResponse> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 11);
+
+/**
+ * @generated from message hangar.v1.ListWorkspacesRequest
+ */
+export type ListWorkspacesRequest = Message<"hangar.v1.ListWorkspacesRequest"> & {
+  /**
+   * @generated from field: string project_id = 1;
+   */
+  projectId: string;
+};
+
+/**
+ * Describes the message hangar.v1.ListWorkspacesRequest.
+ * Use `create(ListWorkspacesRequestSchema)` to create a new message.
+ */
+export const ListWorkspacesRequestSchema: GenMessage<ListWorkspacesRequest> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 12);
+
+/**
+ * @generated from message hangar.v1.ListWorkspacesResponse
+ */
+export type ListWorkspacesResponse = Message<"hangar.v1.ListWorkspacesResponse"> & {
+  /**
+   * @generated from field: repeated hangar.v1.Workspace workspaces = 1;
+   */
+  workspaces: Workspace[];
+};
+
+/**
+ * Describes the message hangar.v1.ListWorkspacesResponse.
+ * Use `create(ListWorkspacesResponseSchema)` to create a new message.
+ */
+export const ListWorkspacesResponseSchema: GenMessage<ListWorkspacesResponse> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 13);
+
+/**
+ * @generated from message hangar.v1.ArchiveWorkspaceRequest
+ */
+export type ArchiveWorkspaceRequest = Message<"hangar.v1.ArchiveWorkspaceRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message hangar.v1.ArchiveWorkspaceRequest.
+ * Use `create(ArchiveWorkspaceRequestSchema)` to create a new message.
+ */
+export const ArchiveWorkspaceRequestSchema: GenMessage<ArchiveWorkspaceRequest> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 14);
+
+/**
+ * @generated from message hangar.v1.ArchiveWorkspaceResponse
+ */
+export type ArchiveWorkspaceResponse = Message<"hangar.v1.ArchiveWorkspaceResponse"> & {
+};
+
+/**
+ * Describes the message hangar.v1.ArchiveWorkspaceResponse.
+ * Use `create(ArchiveWorkspaceResponseSchema)` to create a new message.
+ */
+export const ArchiveWorkspaceResponseSchema: GenMessage<ArchiveWorkspaceResponse> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_client, 15);
+
+/**
+ * @generated from enum hangar.v1.WorkspaceStatus
+ */
+export enum WorkspaceStatus {
+  /**
+   * @generated from enum value: WORKSPACE_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: WORKSPACE_STATUS_ACTIVE = 1;
+   */
+  ACTIVE = 1,
+
+  /**
+   * @generated from enum value: WORKSPACE_STATUS_ARCHIVED = 2;
+   */
+  ARCHIVED = 2,
+}
+
+/**
+ * Describes the enum hangar.v1.WorkspaceStatus.
+ */
+export const WorkspaceStatusSchema: GenEnum<WorkspaceStatus> = /*@__PURE__*/
+  enumDesc(file_hangar_v1_client, 0);
+
+/**
  * @generated from service hangar.v1.SystemService
  */
 export const SystemService: GenService<{
@@ -56,4 +375,66 @@ export const SystemService: GenService<{
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hangar_v1_client, 0);
+
+/**
+ * @generated from service hangar.v1.ProjectService
+ */
+export const ProjectService: GenService<{
+  /**
+   * @generated from rpc hangar.v1.ProjectService.AddProject
+   */
+  addProject: {
+    methodKind: "unary";
+    input: typeof AddProjectRequestSchema;
+    output: typeof AddProjectResponseSchema;
+  },
+  /**
+   * @generated from rpc hangar.v1.ProjectService.ListProjects
+   */
+  listProjects: {
+    methodKind: "unary";
+    input: typeof ListProjectsRequestSchema;
+    output: typeof ListProjectsResponseSchema;
+  },
+  /**
+   * @generated from rpc hangar.v1.ProjectService.RemoveProject
+   */
+  removeProject: {
+    methodKind: "unary";
+    input: typeof RemoveProjectRequestSchema;
+    output: typeof RemoveProjectResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_hangar_v1_client, 1);
+
+/**
+ * @generated from service hangar.v1.WorkspaceService
+ */
+export const WorkspaceService: GenService<{
+  /**
+   * @generated from rpc hangar.v1.WorkspaceService.CreateWorkspace
+   */
+  createWorkspace: {
+    methodKind: "unary";
+    input: typeof CreateWorkspaceRequestSchema;
+    output: typeof CreateWorkspaceResponseSchema;
+  },
+  /**
+   * @generated from rpc hangar.v1.WorkspaceService.ListWorkspaces
+   */
+  listWorkspaces: {
+    methodKind: "unary";
+    input: typeof ListWorkspacesRequestSchema;
+    output: typeof ListWorkspacesResponseSchema;
+  },
+  /**
+   * @generated from rpc hangar.v1.WorkspaceService.ArchiveWorkspace
+   */
+  archiveWorkspace: {
+    methodKind: "unary";
+    input: typeof ArchiveWorkspaceRequestSchema;
+    output: typeof ArchiveWorkspaceResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_hangar_v1_client, 2);
 
