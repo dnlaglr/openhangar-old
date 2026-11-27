@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { app, BrowserWindow, net, protocol } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, net, protocol } from "electron";
 import { type EngineConnection, startEngine } from "./engine";
 
 protocol.registerSchemesAsPrivileged([
@@ -31,8 +31,22 @@ async function forwardToEngine(req: Request): Promise<Response> {
   } as RequestInit);
 }
 
+async function pickFolder(event: Electron.IpcMainInvokeEvent): Promise<string | null> {
+  const window = BrowserWindow.fromWebContents(event.sender);
+  const options: Electron.OpenDialogOptions = { title: "Add project", properties: ["openDirectory"] };
+  const { canceled, filePaths } = await (window
+    ? dialog.showOpenDialog(window, options)
+    : dialog.showOpenDialog(options));
+
+  return canceled ? null : filePaths[0];
+}
+
 function createWindow() {
-  const window = new BrowserWindow({ width: 900, height: 600, webPreferences: { sandbox: true } });
+  const window = new BrowserWindow({
+    width: 900,
+    height: 600,
+    webPreferences: { sandbox: true, preload: join(import.meta.dirname, "../preload/index.cjs") },
+  });
   if (process.env.ELECTRON_RENDERER_URL) {
     window.loadURL(process.env.ELECTRON_RENDERER_URL);
   } else {
@@ -42,6 +56,7 @@ function createWindow() {
 
 app.whenReady().then(() => {
   protocol.handle("hangar", forwardToEngine);
+  ipcMain.handle("dialog:pick-folder", pickFolder);
   createWindow();
 });
 
