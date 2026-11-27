@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/subtle"
 	"encoding/base64"
 	"encoding/json"
@@ -9,11 +10,12 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"math/rand"
 	"net"
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
+	"runtime"
 	"runtime/debug"
 	"syscall"
 	"time"
@@ -22,6 +24,8 @@ import (
 
 	hangarv1 "github.com/dnlaglr/openhangar/backend/gen/hangar/v1"
 	"github.com/dnlaglr/openhangar/backend/gen/hangar/v1/hangarv1connect"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/api"
+	"github.com/dnlaglr/openhangar/backend/internal/engine/store"
 	"github.com/dnlaglr/openhangar/backend/internal/shared/logging"
 )
 
@@ -54,14 +58,27 @@ func main() {
 		stop()
 	}()
 
-	if err := run(ctx, logger, os.Stdout); err != nil {
+	dir, err := dataDir()
+	if err == nil {
+		err = run(ctx, logger, os.Stdout, dir)
+	}
+	if err != nil {
 		logger.Error("engine stopped", "err", err)
 		fmt.Fprintln(os.Stderr, "engine:", err)
 		os.Exit(1)
 	}
 }
 
-func run(ctx context.Context, logger *slog.Logger, out io.Writer) error {
+func run(ctx context.Context, logger *slog.Logger, out io.Writer, dataDir string) error {
+	if err := os.MkdirAll(dataDir, 0o755); err != nil {
+		return err
+	}
+	db, err := store.Open(filepath.Join(dataDir, "hangar.db"))
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+
 	token, err := newToken()
 	if err != nil {
 		return err
@@ -72,15 +89,18 @@ func run(ctx context.Context, logger *slog.Logger, out io.Writer) error {
 		return err
 	}
 
+	apiServer := api.New(db, dataDir)
 	mux := http.NewServeMux()
 	mux.Handle(hangarv1connect.NewSystemServiceHandler(systemServer{}))
+	mux.Handle(hangarv1connect.NewProjectServiceHandler(apiServer))
+	mux.Handle(hangarv1connect.NewWorkspaceServiceHandler(apiServer))
 	srv := &http.Server{Handler: requireToken(token, mux), ReadHeaderTimeout: 10 * time.Second}
 
 	hs := handshake{Port: ln.Addr().(*net.TCPAddr).Port, Token: token, Version: engineVersion()}
 	if err := json.NewEncoder(out).Encode(hs); err != nil {
 		return err
 	}
-	logger.Info("engine listening", "port", hs.Port, "version", hs.Version)
+	logger.Info("engine listening", "port", hs.Port, "version", hs.Version, "data", dataDir)
 
 	go func() {
 		<-ctx.Done()
@@ -95,6 +115,19 @@ func run(ctx context.Context, logger *slog.Logger, out io.Writer) error {
 	logger.Info("engine shut down")
 
 	return nil
+}
+
+func dataDir() (string, error) {
+	if dir := os.Getenv("XDG_DATA_HOME"); dir != "" {
+		return filepath.Join(dir, "hangar"), nil
+	}
+	if runtime.GOOS == "linux" {
+		home, err := os.UserHomeDir()
+		return filepath.Join(home, ".local", "share", "hangar"), err
+	}
+	dir, err := os.UserConfigDir()
+
+	return filepath.Join(dir, "hangar"), err
 }
 
 func newToken() (string, error) {

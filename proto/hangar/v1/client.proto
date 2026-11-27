@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package hangar.v1;
 
+import "google/protobuf/timestamp.proto";
+
 service SystemService {
   rpc Health(HealthRequest) returns (HealthResponse);
 }
@@ -11,3 +13,84 @@ message HealthRequest {}
 message HealthResponse {
   string version = 1;
 }
+
+service ProjectService {
+  rpc AddProject(AddProjectRequest) returns (AddProjectResponse);
+  rpc ListProjects(ListProjectsRequest) returns (ListProjectsResponse);
+  rpc RemoveProject(RemoveProjectRequest) returns (RemoveProjectResponse);
+}
+
+message Project {
+  string id = 1;
+  string name = 2;
+  string source_path = 3;
+  string remote_url = 4;
+  string default_branch = 5;
+  google.protobuf.Timestamp create_time = 6;
+}
+
+message AddProjectRequest {
+  string path = 1;
+}
+
+message AddProjectResponse {
+  Project project = 1;
+}
+
+message ListProjectsRequest {}
+
+message ListProjectsResponse {
+  repeated Project projects = 1;
+}
+
+message RemoveProjectRequest {
+  string id = 1;
+}
+
+message RemoveProjectResponse {}
+
+service WorkspaceService {
+  rpc CreateWorkspace(CreateWorkspaceRequest) returns (CreateWorkspaceResponse);
+  rpc ListWorkspaces(ListWorkspacesRequest) returns (ListWorkspacesResponse);
+  rpc ArchiveWorkspace(ArchiveWorkspaceRequest) returns (ArchiveWorkspaceResponse);
+}
+
+enum WorkspaceStatus {
+  WORKSPACE_STATUS_UNSPECIFIED = 0;
+  WORKSPACE_STATUS_ACTIVE = 1;
+  WORKSPACE_STATUS_ARCHIVED = 2;
+}
+
+message Workspace {
+  string id = 1;
+  string project_id = 2;
+  string name = 3;
+  string slug = 4;
+  string branch = 5;
+  string path = 6;
+  WorkspaceStatus status = 7;
+  google.protobuf.Timestamp create_time = 8;
+}
+
+message CreateWorkspaceRequest {
+  string project_id = 1;
+  string name = 2;
+}
+
+message CreateWorkspaceResponse {
+  Workspace workspace = 1;
+}
+
+message ListWorkspacesRequest {
+  string project_id = 1;
+}
+
+message ListWorkspacesResponse {
+  repeated Workspace workspaces = 1;
+}
+
+message ArchiveWorkspaceRequest {
+  string id = 1;
+}
+
+message ArchiveWorkspaceResponse {}

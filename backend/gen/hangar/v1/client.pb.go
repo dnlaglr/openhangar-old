@@ -9,6 +9,7 @@ package hangarv1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -20,6 +21,55 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+type WorkspaceStatus int32
+
+const (
+	WorkspaceStatus_WORKSPACE_STATUS_UNSPECIFIED WorkspaceStatus = 0
+	WorkspaceStatus_WORKSPACE_STATUS_ACTIVE      WorkspaceStatus = 1
+	WorkspaceStatus_WORKSPACE_STATUS_ARCHIVED    WorkspaceStatus = 2
+)
+
+// Enum value maps for WorkspaceStatus.
+var (
+	WorkspaceStatus_name = map[int32]string{
+		0: "WORKSPACE_STATUS_UNSPECIFIED",
+		1: "WORKSPACE_STATUS_ACTIVE",
+		2: "WORKSPACE_STATUS_ARCHIVED",
+	}
+	WorkspaceStatus_value = map[string]int32{
+		"WORKSPACE_STATUS_UNSPECIFIED": 0,
+		"WORKSPACE_STATUS_ACTIVE":      1,
+		"WORKSPACE_STATUS_ARCHIVED":    2,
+	}
+)
+
+func (x WorkspaceStatus) Enum() *WorkspaceStatus {
+	p := new(WorkspaceStatus)
+	*p = x
+	return p
+}
+
+func (x WorkspaceStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WorkspaceStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_hangar_v1_client_proto_enumTypes[0].Descriptor()
+}
+
+func (WorkspaceStatus) Type() protoreflect.EnumType {
+	return &file_hangar_v1_client_proto_enumTypes[0]
+}
+
+func (x WorkspaceStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WorkspaceStatus.Descriptor instead.
+func (WorkspaceStatus) EnumDescriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{0}
+}
 
 type HealthRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -101,16 +151,772 @@ func (x *HealthResponse) GetVersion() string {
 	return ""
 }
 
+type Project struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	SourcePath    string                 `protobuf:"bytes,3,opt,name=source_path,json=sourcePath,proto3" json:"source_path,omitempty"`
+	RemoteUrl     string                 `protobuf:"bytes,4,opt,name=remote_url,json=remoteUrl,proto3" json:"remote_url,omitempty"`
+	DefaultBranch string                 `protobuf:"bytes,5,opt,name=default_branch,json=defaultBranch,proto3" json:"default_branch,omitempty"`
+	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Project) Reset() {
+	*x = Project{}
+	mi := &file_hangar_v1_client_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Project) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Project) ProtoMessage() {}
+
+func (x *Project) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Project.ProtoReflect.Descriptor instead.
+func (*Project) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Project) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Project) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Project) GetSourcePath() string {
+	if x != nil {
+		return x.SourcePath
+	}
+	return ""
+}
+
+func (x *Project) GetRemoteUrl() string {
+	if x != nil {
+		return x.RemoteUrl
+	}
+	return ""
+}
+
+func (x *Project) GetDefaultBranch() string {
+	if x != nil {
+		return x.DefaultBranch
+	}
+	return ""
+}
+
+func (x *Project) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+type AddProjectRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Path          string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddProjectRequest) Reset() {
+	*x = AddProjectRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddProjectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddProjectRequest) ProtoMessage() {}
+
+func (x *AddProjectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddProjectRequest.ProtoReflect.Descriptor instead.
+func (*AddProjectRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AddProjectRequest) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+type AddProjectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Project       *Project               `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddProjectResponse) Reset() {
+	*x = AddProjectResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddProjectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddProjectResponse) ProtoMessage() {}
+
+func (x *AddProjectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddProjectResponse.ProtoReflect.Descriptor instead.
+func (*AddProjectResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *AddProjectResponse) GetProject() *Project {
+	if x != nil {
+		return x.Project
+	}
+	return nil
+}
+
+type ListProjectsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProjectsRequest) Reset() {
+	*x = ListProjectsRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProjectsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProjectsRequest) ProtoMessage() {}
+
+func (x *ListProjectsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProjectsRequest.ProtoReflect.Descriptor instead.
+func (*ListProjectsRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{5}
+}
+
+type ListProjectsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Projects      []*Project             `protobuf:"bytes,1,rep,name=projects,proto3" json:"projects,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProjectsResponse) Reset() {
+	*x = ListProjectsResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProjectsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProjectsResponse) ProtoMessage() {}
+
+func (x *ListProjectsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProjectsResponse.ProtoReflect.Descriptor instead.
+func (*ListProjectsResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ListProjectsResponse) GetProjects() []*Project {
+	if x != nil {
+		return x.Projects
+	}
+	return nil
+}
+
+type RemoveProjectRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveProjectRequest) Reset() {
+	*x = RemoveProjectRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveProjectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveProjectRequest) ProtoMessage() {}
+
+func (x *RemoveProjectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveProjectRequest.ProtoReflect.Descriptor instead.
+func (*RemoveProjectRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *RemoveProjectRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type RemoveProjectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveProjectResponse) Reset() {
+	*x = RemoveProjectResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveProjectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveProjectResponse) ProtoMessage() {}
+
+func (x *RemoveProjectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveProjectResponse.ProtoReflect.Descriptor instead.
+func (*RemoveProjectResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{8}
+}
+
+type Workspace struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ProjectId     string                 `protobuf:"bytes,2,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Slug          string                 `protobuf:"bytes,4,opt,name=slug,proto3" json:"slug,omitempty"`
+	Branch        string                 `protobuf:"bytes,5,opt,name=branch,proto3" json:"branch,omitempty"`
+	Path          string                 `protobuf:"bytes,6,opt,name=path,proto3" json:"path,omitempty"`
+	Status        WorkspaceStatus        `protobuf:"varint,7,opt,name=status,proto3,enum=hangar.v1.WorkspaceStatus" json:"status,omitempty"`
+	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Workspace) Reset() {
+	*x = Workspace{}
+	mi := &file_hangar_v1_client_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Workspace) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Workspace) ProtoMessage() {}
+
+func (x *Workspace) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Workspace.ProtoReflect.Descriptor instead.
+func (*Workspace) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *Workspace) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Workspace) GetProjectId() string {
+	if x != nil {
+		return x.ProjectId
+	}
+	return ""
+}
+
+func (x *Workspace) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Workspace) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *Workspace) GetBranch() string {
+	if x != nil {
+		return x.Branch
+	}
+	return ""
+}
+
+func (x *Workspace) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *Workspace) GetStatus() WorkspaceStatus {
+	if x != nil {
+		return x.Status
+	}
+	return WorkspaceStatus_WORKSPACE_STATUS_UNSPECIFIED
+}
+
+func (x *Workspace) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+type CreateWorkspaceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     string                 `protobuf:"bytes,1,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateWorkspaceRequest) Reset() {
+	*x = CreateWorkspaceRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateWorkspaceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateWorkspaceRequest) ProtoMessage() {}
+
+func (x *CreateWorkspaceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateWorkspaceRequest.ProtoReflect.Descriptor instead.
+func (*CreateWorkspaceRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CreateWorkspaceRequest) GetProjectId() string {
+	if x != nil {
+		return x.ProjectId
+	}
+	return ""
+}
+
+func (x *CreateWorkspaceRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type CreateWorkspaceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Workspace     *Workspace             `protobuf:"bytes,1,opt,name=workspace,proto3" json:"workspace,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateWorkspaceResponse) Reset() {
+	*x = CreateWorkspaceResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateWorkspaceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateWorkspaceResponse) ProtoMessage() {}
+
+func (x *CreateWorkspaceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateWorkspaceResponse.ProtoReflect.Descriptor instead.
+func (*CreateWorkspaceResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *CreateWorkspaceResponse) GetWorkspace() *Workspace {
+	if x != nil {
+		return x.Workspace
+	}
+	return nil
+}
+
+type ListWorkspacesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     string                 `protobuf:"bytes,1,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkspacesRequest) Reset() {
+	*x = ListWorkspacesRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkspacesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkspacesRequest) ProtoMessage() {}
+
+func (x *ListWorkspacesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkspacesRequest.ProtoReflect.Descriptor instead.
+func (*ListWorkspacesRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListWorkspacesRequest) GetProjectId() string {
+	if x != nil {
+		return x.ProjectId
+	}
+	return ""
+}
+
+type ListWorkspacesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Workspaces    []*Workspace           `protobuf:"bytes,1,rep,name=workspaces,proto3" json:"workspaces,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkspacesResponse) Reset() {
+	*x = ListWorkspacesResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkspacesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkspacesResponse) ProtoMessage() {}
+
+func (x *ListWorkspacesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkspacesResponse.ProtoReflect.Descriptor instead.
+func (*ListWorkspacesResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListWorkspacesResponse) GetWorkspaces() []*Workspace {
+	if x != nil {
+		return x.Workspaces
+	}
+	return nil
+}
+
+type ArchiveWorkspaceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArchiveWorkspaceRequest) Reset() {
+	*x = ArchiveWorkspaceRequest{}
+	mi := &file_hangar_v1_client_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArchiveWorkspaceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArchiveWorkspaceRequest) ProtoMessage() {}
+
+func (x *ArchiveWorkspaceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArchiveWorkspaceRequest.ProtoReflect.Descriptor instead.
+func (*ArchiveWorkspaceRequest) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ArchiveWorkspaceRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type ArchiveWorkspaceResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArchiveWorkspaceResponse) Reset() {
+	*x = ArchiveWorkspaceResponse{}
+	mi := &file_hangar_v1_client_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArchiveWorkspaceResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArchiveWorkspaceResponse) ProtoMessage() {}
+
+func (x *ArchiveWorkspaceResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_client_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArchiveWorkspaceResponse.ProtoReflect.Descriptor instead.
+func (*ArchiveWorkspaceResponse) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_client_proto_rawDescGZIP(), []int{15}
+}
+
 var File_hangar_v1_client_proto protoreflect.FileDescriptor
 
 const file_hangar_v1_client_proto_rawDesc = "" +
 	"\n" +
-	"\x16hangar/v1/client.proto\x12\thangar.v1\"\x0f\n" +
+	"\x16hangar/v1/client.proto\x12\thangar.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x0f\n" +
 	"\rHealthRequest\"*\n" +
 	"\x0eHealthResponse\x12\x18\n" +
-	"\aversion\x18\x01 \x01(\tR\aversion2N\n" +
+	"\aversion\x18\x01 \x01(\tR\aversion\"\xd1\x01\n" +
+	"\aProject\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1f\n" +
+	"\vsource_path\x18\x03 \x01(\tR\n" +
+	"sourcePath\x12\x1d\n" +
+	"\n" +
+	"remote_url\x18\x04 \x01(\tR\tremoteUrl\x12%\n" +
+	"\x0edefault_branch\x18\x05 \x01(\tR\rdefaultBranch\x12;\n" +
+	"\vcreate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\"'\n" +
+	"\x11AddProjectRequest\x12\x12\n" +
+	"\x04path\x18\x01 \x01(\tR\x04path\"B\n" +
+	"\x12AddProjectResponse\x12,\n" +
+	"\aproject\x18\x01 \x01(\v2\x12.hangar.v1.ProjectR\aproject\"\x15\n" +
+	"\x13ListProjectsRequest\"F\n" +
+	"\x14ListProjectsResponse\x12.\n" +
+	"\bprojects\x18\x01 \x03(\v2\x12.hangar.v1.ProjectR\bprojects\"&\n" +
+	"\x14RemoveProjectRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x17\n" +
+	"\x15RemoveProjectResponse\"\xff\x01\n" +
+	"\tWorkspace\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\n" +
+	"project_id\x18\x02 \x01(\tR\tprojectId\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
+	"\x04slug\x18\x04 \x01(\tR\x04slug\x12\x16\n" +
+	"\x06branch\x18\x05 \x01(\tR\x06branch\x12\x12\n" +
+	"\x04path\x18\x06 \x01(\tR\x04path\x122\n" +
+	"\x06status\x18\a \x01(\x0e2\x1a.hangar.v1.WorkspaceStatusR\x06status\x12;\n" +
+	"\vcreate_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"createTime\"K\n" +
+	"\x16CreateWorkspaceRequest\x12\x1d\n" +
+	"\n" +
+	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"M\n" +
+	"\x17CreateWorkspaceResponse\x122\n" +
+	"\tworkspace\x18\x01 \x01(\v2\x14.hangar.v1.WorkspaceR\tworkspace\"6\n" +
+	"\x15ListWorkspacesRequest\x12\x1d\n" +
+	"\n" +
+	"project_id\x18\x01 \x01(\tR\tprojectId\"N\n" +
+	"\x16ListWorkspacesResponse\x124\n" +
+	"\n" +
+	"workspaces\x18\x01 \x03(\v2\x14.hangar.v1.WorkspaceR\n" +
+	"workspaces\")\n" +
+	"\x17ArchiveWorkspaceRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x1a\n" +
+	"\x18ArchiveWorkspaceResponse*o\n" +
+	"\x0fWorkspaceStatus\x12 \n" +
+	"\x1cWORKSPACE_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17WORKSPACE_STATUS_ACTIVE\x10\x01\x12\x1d\n" +
+	"\x19WORKSPACE_STATUS_ARCHIVED\x10\x022N\n" +
 	"\rSystemService\x12=\n" +
-	"\x06Health\x12\x18.hangar.v1.HealthRequest\x1a\x19.hangar.v1.HealthResponseB\x9f\x01\n" +
+	"\x06Health\x12\x18.hangar.v1.HealthRequest\x1a\x19.hangar.v1.HealthResponse2\x80\x02\n" +
+	"\x0eProjectService\x12I\n" +
+	"\n" +
+	"AddProject\x12\x1c.hangar.v1.AddProjectRequest\x1a\x1d.hangar.v1.AddProjectResponse\x12O\n" +
+	"\fListProjects\x12\x1e.hangar.v1.ListProjectsRequest\x1a\x1f.hangar.v1.ListProjectsResponse\x12R\n" +
+	"\rRemoveProject\x12\x1f.hangar.v1.RemoveProjectRequest\x1a .hangar.v1.RemoveProjectResponse2\xa0\x02\n" +
+	"\x10WorkspaceService\x12X\n" +
+	"\x0fCreateWorkspace\x12!.hangar.v1.CreateWorkspaceRequest\x1a\".hangar.v1.CreateWorkspaceResponse\x12U\n" +
+	"\x0eListWorkspaces\x12 .hangar.v1.ListWorkspacesRequest\x1a!.hangar.v1.ListWorkspacesResponse\x12[\n" +
+	"\x10ArchiveWorkspace\x12\".hangar.v1.ArchiveWorkspaceRequest\x1a#.hangar.v1.ArchiveWorkspaceResponseB\x9f\x01\n" +
 	"\rcom.hangar.v1B\vClientProtoP\x01Z<github.com/dnlaglr/openhangar/backend/gen/hangar/v1;hangarv1\xa2\x02\x03HXX\xaa\x02\tHangar.V1\xca\x02\tHangar\\V1\xe2\x02\x15Hangar\\V1\\GPBMetadata\xea\x02\n" +
 	"Hangar::V1b\x06proto3"
 
@@ -126,19 +932,55 @@ func file_hangar_v1_client_proto_rawDescGZIP() []byte {
 	return file_hangar_v1_client_proto_rawDescData
 }
 
-var file_hangar_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_hangar_v1_client_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_hangar_v1_client_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_hangar_v1_client_proto_goTypes = []any{
-	(*HealthRequest)(nil),  // 0: hangar.v1.HealthRequest
-	(*HealthResponse)(nil), // 1: hangar.v1.HealthResponse
+	(WorkspaceStatus)(0),             // 0: hangar.v1.WorkspaceStatus
+	(*HealthRequest)(nil),            // 1: hangar.v1.HealthRequest
+	(*HealthResponse)(nil),           // 2: hangar.v1.HealthResponse
+	(*Project)(nil),                  // 3: hangar.v1.Project
+	(*AddProjectRequest)(nil),        // 4: hangar.v1.AddProjectRequest
+	(*AddProjectResponse)(nil),       // 5: hangar.v1.AddProjectResponse
+	(*ListProjectsRequest)(nil),      // 6: hangar.v1.ListProjectsRequest
+	(*ListProjectsResponse)(nil),     // 7: hangar.v1.ListProjectsResponse
+	(*RemoveProjectRequest)(nil),     // 8: hangar.v1.RemoveProjectRequest
+	(*RemoveProjectResponse)(nil),    // 9: hangar.v1.RemoveProjectResponse
+	(*Workspace)(nil),                // 10: hangar.v1.Workspace
+	(*CreateWorkspaceRequest)(nil),   // 11: hangar.v1.CreateWorkspaceRequest
+	(*CreateWorkspaceResponse)(nil),  // 12: hangar.v1.CreateWorkspaceResponse
+	(*ListWorkspacesRequest)(nil),    // 13: hangar.v1.ListWorkspacesRequest
+	(*ListWorkspacesResponse)(nil),   // 14: hangar.v1.ListWorkspacesResponse
+	(*ArchiveWorkspaceRequest)(nil),  // 15: hangar.v1.ArchiveWorkspaceRequest
+	(*ArchiveWorkspaceResponse)(nil), // 16: hangar.v1.ArchiveWorkspaceResponse
+	(*timestamppb.Timestamp)(nil),    // 17: google.protobuf.Timestamp
 }
 var file_hangar_v1_client_proto_depIdxs = []int32{
-	0, // 0: hangar.v1.SystemService.Health:input_type -> hangar.v1.HealthRequest
-	1, // 1: hangar.v1.SystemService.Health:output_type -> hangar.v1.HealthResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	17, // 0: hangar.v1.Project.create_time:type_name -> google.protobuf.Timestamp
+	3,  // 1: hangar.v1.AddProjectResponse.project:type_name -> hangar.v1.Project
+	3,  // 2: hangar.v1.ListProjectsResponse.projects:type_name -> hangar.v1.Project
+	0,  // 3: hangar.v1.Workspace.status:type_name -> hangar.v1.WorkspaceStatus
+	17, // 4: hangar.v1.Workspace.create_time:type_name -> google.protobuf.Timestamp
+	10, // 5: hangar.v1.CreateWorkspaceResponse.workspace:type_name -> hangar.v1.Workspace
+	10, // 6: hangar.v1.ListWorkspacesResponse.workspaces:type_name -> hangar.v1.Workspace
+	1,  // 7: hangar.v1.SystemService.Health:input_type -> hangar.v1.HealthRequest
+	4,  // 8: hangar.v1.ProjectService.AddProject:input_type -> hangar.v1.AddProjectRequest
+	6,  // 9: hangar.v1.ProjectService.ListProjects:input_type -> hangar.v1.ListProjectsRequest
+	8,  // 10: hangar.v1.ProjectService.RemoveProject:input_type -> hangar.v1.RemoveProjectRequest
+	11, // 11: hangar.v1.WorkspaceService.CreateWorkspace:input_type -> hangar.v1.CreateWorkspaceRequest
+	13, // 12: hangar.v1.WorkspaceService.ListWorkspaces:input_type -> hangar.v1.ListWorkspacesRequest
+	15, // 13: hangar.v1.WorkspaceService.ArchiveWorkspace:input_type -> hangar.v1.ArchiveWorkspaceRequest
+	2,  // 14: hangar.v1.SystemService.Health:output_type -> hangar.v1.HealthResponse
+	5,  // 15: hangar.v1.ProjectService.AddProject:output_type -> hangar.v1.AddProjectResponse
+	7,  // 16: hangar.v1.ProjectService.ListProjects:output_type -> hangar.v1.ListProjectsResponse
+	9,  // 17: hangar.v1.ProjectService.RemoveProject:output_type -> hangar.v1.RemoveProjectResponse
+	12, // 18: hangar.v1.WorkspaceService.CreateWorkspace:output_type -> hangar.v1.CreateWorkspaceResponse
+	14, // 19: hangar.v1.WorkspaceService.ListWorkspaces:output_type -> hangar.v1.ListWorkspacesResponse
+	16, // 20: hangar.v1.WorkspaceService.ArchiveWorkspace:output_type -> hangar.v1.ArchiveWorkspaceResponse
+	14, // [14:21] is the sub-list for method output_type
+	7,  // [7:14] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_client_proto_init() }
@@ -151,13 +993,14 @@ func file_hangar_v1_client_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hangar_v1_client_proto_rawDesc), len(file_hangar_v1_client_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   2,
+			NumEnums:      1,
+			NumMessages:   16,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   3,
 		},
 		GoTypes:           file_hangar_v1_client_proto_goTypes,
 		DependencyIndexes: file_hangar_v1_client_proto_depIdxs,
+		EnumInfos:         file_hangar_v1_client_proto_enumTypes,
 		MessageInfos:      file_hangar_v1_client_proto_msgTypes,
 	}.Build()
 	File_hangar_v1_client_proto = out.File

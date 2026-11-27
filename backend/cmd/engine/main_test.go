@@ -18,7 +18,7 @@ func TestHandshakeAndAuth(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	stdout, stdoutWriter := io.Pipe()
 	done := make(chan error, 1)
-	go func() { done <- run(ctx, slog.New(slog.DiscardHandler), stdoutWriter) }()
+	go func() { done <- run(ctx, slog.New(slog.DiscardHandler), stdoutWriter, t.TempDir()) }()
 
 	var hs handshake
 	if err := json.NewDecoder(stdout).Decode(&hs); err != nil {
